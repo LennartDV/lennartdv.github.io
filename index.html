@@ -1,90 +1,988 @@
-<!doctype html>
-<html
-  lang="en"
-  data-ws-project="4f5e5669-f623-409b-b169-b4493920fbda"
-  data-ws-last-published="2026-06-13T07:10:25.510Z"
->
-  <head>
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="/assets/static/app_generated_index-6937cd5a.CoYKCLFe.css"
-    />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link
-      rel="icon"
-      href="/assets/lennartdv-website-icon_9WRQ5I8sYLc7ZXx2ust2c_3zN-2oyknc39WsiCpsohD.png"
-    />
-    <meta property="og:url" content="https://url/" />
-    <meta property="og:title" content="Home" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="lennart dv" />
-    <title>Home</title>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "lennart dv"
-      }
-    </script>
-  </head>
-  <body class="w-element cpnvdxe c1vs44dr co66upo c1lm5mkk c1725u5u">
-    <div style="display: contents">
-      <div style="display: contents">
-        <h1 class="w-element c10vfayx">lennart dv</h1>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Examenidioom VWO Engels — Flashcards</title>
+  <style>
+    :root {
+      --bg: #12141a;
+      --surface: #191c24;
+      --surface-2: #212530;
+      --surface-back: #1f1b22;
+      --text: #e2e8f0;
+      --muted: #8b95a5;
+      --border: #2a2f3d;
+      /* Muted book-inspired crimson/burgundy */
+      --accent: #9e4756;
+      --accent-soft: rgba(158, 71, 86, 0.14);
+      --accent-border: rgba(158, 71, 86, 0.35);
+      /* Muted sage green & soft terracotta */
+      --success: #4d8b6f;
+      --success-soft: rgba(77, 139, 111, 0.14);
+      --success-border: rgba(77, 139, 111, 0.38);
+      --danger: #a65454;
+      --danger-soft: rgba(166, 84, 84, 0.14);
+      --danger-border: rgba(166, 84, 84, 0.38);
+      --shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Minimal Top Header */
+    header {
+      background: var(--surface);
+      border-bottom: 2px solid var(--accent-border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover { background: #272c38; border-color: #3a4152; }
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: #d8a0aa;
+    }
+
+    /* Page Views */
+    .page {
+      display: none;
+      flex: 1;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 16px 36px;
+      flex-direction: column;
+      gap: 16px;
+      animation: pageIn 0.22s ease;
+    }
+
+    .page.active { display: flex; }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .page-subtitle {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Menu List Items */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+      touch-action: manipulation;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .menu-card:hover {
+      background: var(--surface-2);
+      border-color: #3a4152;
+      transform: translateX(2px);
+    }
+    .menu-card:active { transform: scale(0.985); }
+
+    .menu-card-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .menu-card-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .menu-card-arrow {
+      color: var(--muted);
+      font-size: 1.2rem;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .btn-danger {
+      color: #cfa0a0;
+      border-color: var(--danger-border);
+    }
+    .btn-danger:hover { background: var(--danger-soft); }
+
+    /* Study Page */
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Card & Swipe / Flip Animations */
+    .card-scene {
+      perspective: 1400px;
+      height: 300px;
+      position: relative;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .card-wrapper {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.24s ease;
+    }
+
+    .card-wrapper.dragging { transition: none; }
+    .card-wrapper.exit-right {
+      transform: translateX(110%) rotate(8deg);
+      opacity: 0;
+    }
+    .card-wrapper.exit-left {
+      transform: translateX(-110%) rotate(-8deg);
+      opacity: 0;
+    }
+    .card-wrapper.enter {
+      animation: cardEnter 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .card.flipped { transform: rotateY(180deg); }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .card-face.back {
+      transform: rotateY(180deg);
+      background: var(--surface-back);
+      border-color: var(--accent-border);
+      border-top: 3px solid var(--success);
+    }
+
+    .card-meta {
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--muted);
+      gap: 8px;
+    }
+
+    .card-meta span:first-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-text {
+      font-size: clamp(1.3rem, 4vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.35;
+      max-width: 100%;
+      word-wrap: break-word;
+    }
+
+    .card-hint {
+      position: absolute;
+      bottom: 14px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Simple Circle Action Buttons */
+    .circle-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 4px;
+    }
+
+    .circle-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      font-size: 1.65rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+      transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.15s ease;
+    }
+
+    .circle-btn:hover { transform: scale(1.07); }
+    .circle-btn:active { transform: scale(0.92); }
+
+    .circle-btn.practice {
+      border-color: var(--danger-border);
+      color: #c97a7a;
+      background: var(--danger-soft);
+    }
+
+    .circle-btn.known {
+      border-color: var(--success-border);
+      color: #7ab89b;
+      background: var(--success-soft);
+    }
+
+    .nav-btn-small {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, color 0.15s ease;
+    }
+    .nav-btn-small:hover { color: var(--text); transform: scale(1.06); }
+    .nav-btn-small:active { transform: scale(0.92); }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 18px;
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .shortcuts {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>Examenidioom</span>
+    </div>
+    <div class="header-actions" id="studyHeaderActions" style="display:none;">
+      <button id="menuBtn" class="icon-btn">☰ Menu</button>
+      <button id="swapBtn" class="icon-btn" title="Draai vraag en antwoord om">⇄</button>
+      <button id="shuffleBtn" class="icon-btn" title="Schud de kaarten">🔀</button>
+    </div>
+  </header>
+
+  <!-- PAGE 1: TAAL -->
+  <section id="pageLang" class="page active">
+    <div class="page-header">
+      <h1 class="page-title">1. Kies een taal</h1>
+    </div>
+    <p class="page-subtitle">Selecteer het vak dat je wilt oefenen.</p>
+    <div class="menu-list">
+      <button class="menu-card" id="chooseEnglishBtn">
+        <div>
+          <div class="menu-card-title">Engels</div>
+          <div class="menu-card-meta">Examenidioom VWO · 20 hoofdstukken</div>
+        </div>
+        <span class="menu-card-arrow">›</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PAGE 2: HOOFDSTUK -->
+  <section id="pageChapter" class="page">
+    <div class="page-header">
+      <h1 class="page-title">2. Kies een hoofdstuk</h1>
+      <button class="icon-btn" id="backToLangBtn">← Terug</button>
+    </div>
+    <div class="menu-list" id="chapterList"></div>
+    <div class="filter-row">
+      <button id="resetBtn" class="icon-btn btn-danger">Reset voortgang</button>
+    </div>
+  </section>
+
+  <!-- PAGE 3: PARAGRAAF -->
+  <section id="pageSection" class="page">
+    <div class="page-header">
+      <h1 class="page-title" id="sectionPageTitle">3. Kies een paragraaf</h1>
+      <button class="icon-btn" id="backToChapterBtn">← Terug</button>
+    </div>
+    <div class="filter-row" style="border-top:none;padding-top:0;">
+      <span class="page-subtitle">Filter:</span>
+      <select id="filterSelect" aria-label="Filter">
+        <option value="all">Alle kaarten</option>
+        <option value="todo">Nog te leren</option>
+        <option value="known">Gekend</option>
+      </select>
+    </div>
+    <div class="menu-list" id="sectionList"></div>
+  </section>
+
+  <!-- PAGE 4: FLASHCARDS -->
+  <section id="pageStudy" class="page" style="justify-content:center;">
+    <div class="stats-row">
+      <span id="deckInfo">Laden...</span>
+      <span id="progressText">0 / 0 gekend (0%)</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div id="cardContainer">
+      <div class="card-scene" id="cardScene">
+        <div class="card-wrapper" id="cardWrapper">
+          <div class="card" id="flashcard">
+            <div class="card-face front">
+              <div class="card-meta">
+                <span id="cardSectionFront"></span>
+                <span id="cardIndexFront"></span>
+              </div>
+              <div class="card-text" id="frontText"></div>
+              <div class="card-hint">Tik of Spatie om te draaien · Swipe ← / →</div>
+            </div>
+            <div class="card-face back">
+              <div class="card-meta">
+                <span id="cardSectionBack"></span>
+                <span id="cardIndexBack"></span>
+              </div>
+              <div class="card-text" id="backText"></div>
+              <div class="card-hint" id="statusBadge"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div style="display: contents">
-      <div style="display: contents"><p class="w-element">Welcome</p></div>
+
+    <div class="circle-actions" id="actionButtons">
+      <button class="nav-btn-small" id="prevBtn" aria-label="Vorige kaart" title="Vorige">‹</button>
+      <button class="circle-btn practice" id="practiceBtn" aria-label="Nog oefenen" title="Nog oefenen (← / 2)">✕</button>
+      <button class="circle-btn known" id="knownBtn" aria-label="Ken ik" title="Ken ik (→ / 1)">✓</button>
+      <button class="nav-btn-small" id="nextBtn" aria-label="Volgende kaart" title="Volgende">›</button>
     </div>
-    <script id="vike_pageContext" type="application/json">
-      {
-        "_urlRewrite": null,
-        "pageId": "/pages/index",
-        "routeParams": {},
-        "data": {
-          "url": "https://url/",
-          "system": {
-            "params": {},
-            "search": {},
-            "origin": "https://url",
-            "pathname": "/"
-          },
-          "resources": {},
-          "pageMeta": {
-            "title": "Home",
-            "description": "!undefined",
-            "excludePageFromSearch": "!undefined",
-            "language": "!undefined",
-            "socialImageAssetName": "!undefined",
-            "socialImageUrl": "!undefined",
-            "status": "!undefined",
-            "redirect": "!undefined",
-            "content": "!undefined",
-            "custom": []
-          }
+
+    <div class="shortcuts">
+      Tik / Spatie = omdraaien · Swipe of ✕ / ✓ = beoordelen
+    </div>
+  </section>
+
+  <script src="data.js"></script>
+  <script>
+    // --- Cookie helpers ---
+    function setCookie(name, value, days = 365) {
+      const expires = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+    }
+
+    function getCookie(name) {
+      const prefix = name + "=";
+      const parts = document.cookie.split("; ");
+      for (const part of parts) {
+        if (part.startsWith(prefix)) return decodeURIComponent(part.slice(prefix.length));
+      }
+      return null;
+    }
+
+    function deleteCookie(name) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
+    }
+
+    const ALL_CARDS = [];
+    CHAPTERS.forEach((ch) => {
+      ch.sections.forEach((sec, sIdx) => {
+        sec.cards.forEach((card) => {
+          ALL_CARDS.push({
+            uid: ALL_CARDS.length,
+            chapterId: ch.id,
+            chapterTitle: ch.title,
+            sectionIdx: sIdx,
+            sectionTitle: sec.title,
+            direction: sec.direction,
+            front: card.front,
+            back: card.back
+          });
+        });
+      });
+    });
+
+    const CHUNK_SIZE = 1800;
+    function loadProgress() {
+      let raw = "";
+      let i = 0;
+      while (true) {
+        const chunk = getCookie(`fc_p${i}`);
+        if (chunk === null) break;
+        raw += chunk;
+        i++;
+      }
+      const knownSet = new Set();
+      for (let idx = 0; idx < raw.length && idx < ALL_CARDS.length; idx++) {
+        if (raw[idx] === "1") knownSet.add(idx);
+      }
+      return knownSet;
+    }
+
+    function saveProgress(knownSet) {
+      let str = "";
+      for (let idx = 0; idx < ALL_CARDS.length; idx++) {
+        str += knownSet.has(idx) ? "1" : "0";
+      }
+      const chunks = Math.ceil(str.length / CHUNK_SIZE);
+      for (let i = 0; i < chunks; i++) {
+        setCookie(`fc_p${i}`, str.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE));
+      }
+      let j = chunks;
+      while (getCookie(`fc_p${j}`) !== null) {
+        deleteCookie(`fc_p${j}`);
+        j++;
+      }
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = getCookie("fc_prefs");
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function savePrefs() {
+      setCookie("fc_prefs", JSON.stringify({
+        chapter: state.chapter,
+        section: state.section,
+        filter: state.filter,
+        swapped: state.swapped
+      }));
+    }
+
+    const prefs = loadPrefs();
+    const state = {
+      chapter: prefs.chapter || "all",
+      section: prefs.section || "all",
+      filter: prefs.filter || "all",
+      swapped: Boolean(prefs.swapped),
+      shuffled: false,
+      known: loadProgress(),
+      deck: [],
+      index: 0,
+      flipped: false,
+      animating: false
+    };
+
+    const pages = {
+      lang: document.getElementById("pageLang"),
+      chapter: document.getElementById("pageChapter"),
+      section: document.getElementById("pageSection"),
+      study: document.getElementById("pageStudy")
+    };
+    const studyHeaderActions = document.getElementById("studyHeaderActions");
+    const filterSelect = document.getElementById("filterSelect");
+    const swapBtn = document.getElementById("swapBtn");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+
+    function showPage(name) {
+      Object.entries(pages).forEach(([k, el]) => {
+        el.classList.toggle("active", k === name);
+      });
+      studyHeaderActions.style.display = name === "study" ? "flex" : "none";
+      window.scrollTo(0, 0);
+    }
+
+    function renderChapterList() {
+      const list = document.getElementById("chapterList");
+      list.innerHTML = "";
+
+      const totalKnown = ALL_CARDS.filter((c) => state.known.has(c.uid)).length;
+      const allBtn = document.createElement("button");
+      allBtn.className = "menu-card";
+      allBtn.innerHTML = `
+        <div>
+          <div class="menu-card-title">Alle hoofdstukken</div>
+          <div class="menu-card-meta">${totalKnown} / ${ALL_CARDS.length} gekend</div>
+        </div>
+        <span class="menu-card-arrow">›</span>
+      `;
+      allBtn.addEventListener("click", () => {
+        state.chapter = "all";
+        state.section = "all";
+        state.index = 0;
+        savePrefs();
+        startStudy();
+      });
+      list.appendChild(allBtn);
+
+      CHAPTERS.forEach((ch) => {
+        const chCards = ALL_CARDS.filter((c) => c.chapterId === ch.id);
+        const chKnown = chCards.filter((c) => state.known.has(c.uid)).length;
+        const btn = document.createElement("button");
+        btn.className = "menu-card";
+        btn.innerHTML = `
+          <div>
+            <div class="menu-card-title">${ch.title}</div>
+            <div class="menu-card-meta">${chKnown} / ${chCards.length} gekend</div>
+          </div>
+          <span class="menu-card-arrow">›</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.chapter = ch.id;
+          state.section = "all";
+          savePrefs();
+          renderSectionList(ch);
+          showPage("section");
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderSectionList(ch) {
+      document.getElementById("sectionPageTitle").textContent = ch.title;
+      filterSelect.value = state.filter;
+      const list = document.getElementById("sectionList");
+      list.innerHTML = "";
+
+      const chCards = ALL_CARDS.filter((c) => c.chapterId === ch.id);
+      const chKnown = chCards.filter((c) => state.known.has(c.uid)).length;
+
+      const allBtn = document.createElement("button");
+      allBtn.className = "menu-card";
+      allBtn.innerHTML = `
+        <div>
+          <div class="menu-card-title">Alle paragrafen / delen</div>
+          <div class="menu-card-meta">${chKnown} / ${chCards.length} gekend</div>
+        </div>
+        <span class="menu-card-arrow">›</span>
+      `;
+      allBtn.addEventListener("click", () => {
+        state.section = "all";
+        state.index = 0;
+        savePrefs();
+        startStudy();
+      });
+      list.appendChild(allBtn);
+
+      ch.sections.forEach((sec, idx) => {
+        const secCards = chCards.filter((c) => c.sectionIdx === idx);
+        const secKnown = secCards.filter((c) => state.known.has(c.uid)).length;
+        const btn = document.createElement("button");
+        btn.className = "menu-card";
+        btn.innerHTML = `
+          <div>
+            <div class="menu-card-title">${sec.title}</div>
+            <div class="menu-card-meta">${secKnown} / ${secCards.length} gekend</div>
+          </div>
+          <span class="menu-card-arrow">›</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.section = String(idx);
+          state.index = 0;
+          savePrefs();
+          startStudy();
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function startStudy() {
+      showPage("study");
+      buildDeck();
+    }
+
+    function buildDeck() {
+      let cards = ALL_CARDS.filter((c) => {
+        if (state.chapter !== "all" && c.chapterId !== state.chapter) return false;
+        if (state.section !== "all" && String(c.sectionIdx) !== state.section) return false;
+        if (state.filter === "todo" && state.known.has(c.uid)) return false;
+        if (state.filter === "known" && !state.known.has(c.uid)) return false;
+        return true;
+      });
+
+      if (state.shuffled) {
+        cards = [...cards];
+        for (let i = cards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cards[i], cards[j]] = [cards[j], cards[i]];
         }
       }
-    </script>
-    <script id="vike_globalContext" type="application/json">
-      {}
-    </script>
-    <script
-      src="/assets/entries/entry-server-routing.D9YgLahW.js"
-      type="module"
-      async
-    ></script>
-    <link
-      rel="modulepreload"
-      href="/assets/entries/pages_index.DsmW_Bsy.js"
-      as="script"
-      type="text/javascript"
-    /><link
-      rel="modulepreload"
-      href="/assets/chunks/chunk-CQFLIl_V.js"
-      as="script"
-      type="text/javascript"
-    />
-  </body>
+
+      state.deck = cards;
+      if (state.index >= state.deck.length) state.index = 0;
+      state.flipped = false;
+      renderStudy(true);
+    }
+
+    function renderStudy(animateEnter = false) {
+      swapBtn.classList.toggle("active", state.swapped);
+      shuffleBtn.classList.toggle("active", state.shuffled);
+
+      const scopeCards = ALL_CARDS.filter((c) => {
+        if (state.chapter !== "all" && c.chapterId !== state.chapter) return false;
+        if (state.section !== "all" && String(c.sectionIdx) !== state.section) return false;
+        return true;
+      });
+      const scopeKnown = scopeCards.filter((c) => state.known.has(c.uid)).length;
+      const pct = scopeCards.length ? Math.round((scopeKnown / scopeCards.length) * 100) : 0;
+
+      document.getElementById("progressText").textContent = `${scopeKnown} / ${scopeCards.length} gekend (${pct}%)`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("deckInfo").textContent = `${state.deck.length} kaarten`;
+
+      const cardContainer = document.getElementById("cardContainer");
+      const actionButtons = document.getElementById("actionButtons");
+
+      if (state.deck.length === 0) {
+        cardContainer.innerHTML = `<div class="empty-state">
+          <h3>Geen kaarten in deze selectie</h3>
+          <p>Ga terug naar het menu om een ander filter of hoofdstuk te kiezen.</p>
+        </div>`;
+        actionButtons.style.display = "none";
+        return;
+      }
+
+      if (!document.getElementById("flashcard")) {
+        location.reload();
+        return;
+      }
+
+      actionButtons.style.display = "flex";
+
+      const card = state.deck[state.index];
+      const flashcard = document.getElementById("flashcard");
+      const wrapper = document.getElementById("cardWrapper");
+      flashcard.classList.toggle("flipped", state.flipped);
+
+      if (animateEnter) {
+        wrapper.classList.remove("enter");
+        void wrapper.offsetWidth;
+        wrapper.classList.add("enter");
+      }
+
+      const frontVal = state.swapped ? card.back : card.front;
+      const backVal = state.swapped ? card.front : card.back;
+      const dirLabel = state.swapped
+        ? (card.direction === "en-nl" ? "NL → EN (omgedraaid)" : "EN → NL (omgedraaid)")
+        : (card.direction === "en-nl" ? "EN → NL" : "NL → EN");
+
+      document.getElementById("frontText").textContent = frontVal;
+      document.getElementById("backText").textContent = backVal;
+      document.getElementById("cardSectionFront").textContent = `${card.chapterTitle} · ${card.sectionTitle}`;
+      document.getElementById("cardSectionBack").textContent = dirLabel;
+      document.getElementById("cardIndexFront").textContent = `${state.index + 1} / ${state.deck.length}`;
+      document.getElementById("cardIndexBack").textContent = `${state.index + 1} / ${state.deck.length}`;
+
+      const isKnown = state.known.has(card.uid);
+      document.getElementById("statusBadge").textContent = isKnown ? "Status: Gekend ✓" : "Status: Nog oefenen";
+    }
+
+    function flipCard() {
+      if (state.deck.length === 0 || state.animating) return;
+      state.flipped = !state.flipped;
+      document.getElementById("flashcard").classList.toggle("flipped", state.flipped);
+    }
+
+    function markCard(known) {
+      if (state.deck.length === 0 || state.animating) return;
+      state.animating = true;
+      const wrapper = document.getElementById("cardWrapper");
+      wrapper.classList.add(known ? "exit-right" : "exit-left");
+
+      const card = state.deck[state.index];
+      if (known) state.known.add(card.uid);
+      else state.known.delete(card.uid);
+      saveProgress(state.known);
+
+      setTimeout(() => {
+        wrapper.classList.remove("exit-right", "exit-left");
+        state.animating = false;
+        if ((state.filter === "todo" && known) || (state.filter === "known" && !known)) {
+          buildDeck();
+        } else {
+          state.index = (state.index + 1) % state.deck.length;
+          state.flipped = false;
+          renderStudy(true);
+        }
+      }, 220);
+    }
+
+    function nextCard() {
+      if (state.deck.length === 0 || state.animating) return;
+      state.index = (state.index + 1) % state.deck.length;
+      state.flipped = false;
+      renderStudy(true);
+    }
+
+    function prevCard() {
+      if (state.deck.length === 0 || state.animating) return;
+      state.index = (state.index - 1 + state.deck.length) % state.deck.length;
+      state.flipped = false;
+      renderStudy(true);
+    }
+
+    // --- Navigation Events ---
+    document.getElementById("chooseEnglishBtn").addEventListener("click", () => {
+      renderChapterList();
+      showPage("chapter");
+    });
+
+    document.getElementById("backToLangBtn").addEventListener("click", () => showPage("lang"));
+    document.getElementById("backToChapterBtn").addEventListener("click", () => {
+      renderChapterList();
+      showPage("chapter");
+    });
+
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      renderChapterList();
+      showPage("chapter");
+    });
+
+    filterSelect.addEventListener("change", (e) => {
+      state.filter = e.target.value;
+      savePrefs();
+    });
+
+    swapBtn.addEventListener("click", () => {
+      state.swapped = !state.swapped;
+      state.flipped = false;
+      savePrefs();
+      renderStudy();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      state.shuffled = !state.shuffled;
+      state.index = 0;
+      buildDeck();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Weet je zeker dat je alle opgeslagen voortgang wilt wissen?")) return;
+      state.known.clear();
+      saveProgress(state.known);
+      renderChapterList();
+    });
+
+    document.getElementById("knownBtn").addEventListener("click", () => markCard(true));
+    document.getElementById("practiceBtn").addEventListener("click", () => markCard(false));
+    document.getElementById("nextBtn").addEventListener("click", nextCard);
+    document.getElementById("prevBtn").addEventListener("click", prevCard);
+
+    // --- Touch Swipe & Tap ---
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchDeltaX = 0;
+    let isSwiping = false;
+
+    const cardScene = document.getElementById("cardScene");
+    cardScene.addEventListener("touchstart", (e) => {
+      if (state.animating || state.deck.length === 0) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchDeltaX = 0;
+      isSwiping = false;
+    }, { passive: true });
+
+    cardScene.addEventListener("touchmove", (e) => {
+      if (state.animating || state.deck.length === 0) return;
+      const dx = e.touches[0].clientX - touchStartX;
+      const dy = e.touches[0].clientY - touchStartY;
+      if (!isSwiping && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+        isSwiping = true;
+        document.getElementById("cardWrapper").classList.add("dragging");
+      }
+      if (isSwiping) {
+        touchDeltaX = dx;
+        const wrapper = document.getElementById("cardWrapper");
+        wrapper.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
+      }
+    }, { passive: true });
+
+    cardScene.addEventListener("touchend", () => {
+      const wrapper = document.getElementById("cardWrapper");
+      if (!wrapper) return;
+      wrapper.classList.remove("dragging");
+      wrapper.style.transform = "";
+      if (isSwiping) {
+        if (touchDeltaX > 85) markCard(true);
+        else if (touchDeltaX < -85) markCard(false);
+      }
+      isSwiping = false;
+    });
+
+    cardScene.addEventListener("click", () => {
+      if (!isSwiping) flipCard();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!pages.study.classList.contains("active") || e.target.tagName === "SELECT") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === "ArrowRight" || e.key === "1") {
+        markCard(true);
+      } else if (e.code === "ArrowLeft" || e.key === "2") {
+        markCard(false);
+      }
+    });
+  </script>
+</body>
 </html>
