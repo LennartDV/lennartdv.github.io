@@ -429,6 +429,7 @@
     </div>
     <div class="header-actions" id="studyHeaderActions" style="display:none;">
       <button id="menuBtn" class="icon-btn">☰ Menu</button>
+      <button id="restartBtn" class="icon-btn" title="Herstart alle kaarten">↻ Herstart</button>
       <button id="swapBtn" class="icon-btn" title="Draai vraag en antwoord om">⇄</button>
       <button id="shuffleBtn" class="icon-btn" title="Schud de kaarten">🔀</button>
     </div>
@@ -625,6 +626,7 @@
       swapped: Boolean(prefs.swapped),
       shuffled: false,
       known: loadProgress(),
+      wrongInRound: new Set(),
       deck: [],
       index: 0,
       flipped: false,
@@ -767,6 +769,7 @@
       }
 
       state.deck = cards;
+      state.wrongInRound.clear();
       if (state.index >= state.deck.length) state.index = 0;
       state.flipped = false;
       renderStudy(true);
@@ -848,21 +851,52 @@
       wrapper.classList.add(known ? "exit-right" : "exit-left");
 
       const card = state.deck[state.index];
-      if (known) state.known.add(card.uid);
-      else state.known.delete(card.uid);
+      if (known) {
+        state.known.add(card.uid);
+        state.wrongInRound.delete(card.uid);
+      } else {
+        state.known.delete(card.uid);
+        state.wrongInRound.add(card.uid);
+      }
       saveProgress(state.known);
 
       setTimeout(() => {
         wrapper.classList.remove("exit-right", "exit-left");
         state.animating = false;
+        const isLast = state.index + 1 >= state.deck.length;
+
+        if (isLast) {
+          if (state.wrongInRound.size > 0) {
+            state.deck = state.deck.filter((c) => state.wrongInRound.has(c.uid));
+            state.wrongInRound.clear();
+            state.index = 0;
+            state.flipped = false;
+            renderStudy(true);
+            document.getElementById("deckInfo").textContent = `Herhaling: ${state.deck.length} foute kaarten`;
+          } else {
+            document.getElementById("cardContainer").innerHTML = `<div class="empty-state">
+              <h3>Set afgerond! ✓</h3>
+              <p>Je hebt alle kaarten in deze ronde goed beantwoord.</p>
+              <button class="icon-btn" style="margin-top:12px;" onclick="restartFullSet()">↻ Herstart alle kaarten</button>
+            </div>`;
+            document.getElementById("actionButtons").style.display = "none";
+          }
+          return;
+        }
+
         if ((state.filter === "todo" && known) || (state.filter === "known" && !known)) {
           buildDeck();
         } else {
-          state.index = (state.index + 1) % state.deck.length;
+          state.index++;
           state.flipped = false;
           renderStudy(true);
         }
       }, 220);
+    }
+
+    function restartFullSet() {
+      state.index = 0;
+      buildDeck();
     }
 
     function nextCard() {
@@ -895,6 +929,8 @@
       renderChapterList();
       showPage("chapter");
     });
+
+    document.getElementById("restartBtn").addEventListener("click", restartFullSet);
 
     filterSelect.addEventListener("change", (e) => {
       state.filter = e.target.value;
