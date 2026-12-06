@@ -27,6 +27,48 @@
       --shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.55);
     }
 
+    /* Seasonal Themes (muted dark mode) */
+    [data-theme="winter"] {
+      --bg: #0f131a;
+      --surface: #161c26;
+      --surface-2: #1e2633;
+      --surface-back: #19212e;
+      --border: #283344;
+      --accent: #cfe0f2;
+      --accent-soft: rgba(207, 224, 242, 0.13);
+      --accent-border: rgba(207, 224, 242, 0.36);
+    }
+    [data-theme="herfst"] {
+      --bg: #15110f;
+      --surface: #1e1815;
+      --surface-2: #28201b;
+      --surface-back: #211916;
+      --border: #382c25;
+      --accent: #b36639;
+      --accent-soft: rgba(179, 102, 57, 0.15);
+      --accent-border: rgba(179, 102, 57, 0.4);
+    }
+    [data-theme="lente"] {
+      --bg: #151114;
+      --surface: #1e181d;
+      --surface-2: #282026;
+      --surface-back: #221a21;
+      --border: #382b35;
+      --accent: #cf879f;
+      --accent-soft: rgba(207, 135, 159, 0.15);
+      --accent-border: rgba(207, 135, 159, 0.4);
+    }
+    [data-theme="zomer"] {
+      --bg: #0e1318;
+      --surface: #141b22;
+      --surface-2: #1b242d;
+      --surface-back: #161f26;
+      --border: #25323d;
+      --accent: #6ea8a1;
+      --accent-soft: rgba(110, 168, 161, 0.14);
+      --accent-border: rgba(110, 168, 161, 0.38);
+    }
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -41,6 +83,21 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      transition: background 0.4s ease;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    header, .page {
+      position: relative;
+      z-index: 5;
     }
 
     /* Minimal Top Header */
@@ -345,6 +402,80 @@
       color: var(--muted);
     }
 
+    .example-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 4px;
+      touch-action: manipulation;
+    }
+    .example-btn:hover { color: var(--text); border-color: var(--accent-border); }
+
+    .example-box {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      max-width: 90%;
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--text);
+      cursor: pointer;
+      user-select: none;
+    }
+    .switch-label input {
+      accent-color: var(--accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* --- Theme Card Decorations --- */
+    .card-deco {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    /* Lente: Growing leaves & blossoms on card edges */
+    .lente-vines {
+      display: none;
+      position: absolute;
+      inset: 0;
+    }
+    [data-theme="lente"] .lente-vines { display: block; }
+    .lente-branch {
+      position: absolute;
+      opacity: 0.78;
+      transform-origin: bottom left;
+      animation: growBranch 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .lente-branch.bl { bottom: -2px; left: -2px; }
+    .lente-branch.tr { top: -2px; right: -2px; transform-origin: top right; transform: rotate(180deg); animation-name: growBranchTR; }
+    @keyframes growBranch {
+      from { transform: scale(0.3); opacity: 0; }
+      to { transform: scale(1); opacity: 0.78; }
+    }
+    @keyframes growBranchTR {
+      from { transform: rotate(180deg) scale(0.3); opacity: 0; }
+      to { transform: rotate(180deg) scale(1); opacity: 0.78; }
+    }
+
+
+
     /* Simple Circle Action Buttons */
     .circle-actions {
       display: flex;
@@ -422,8 +553,9 @@
   </style>
 </head>
 <body>
+  <canvas id="fxCanvas"></canvas>
   <header>
-    <div class="brand">
+    <div class="brand" id="brandHomeBtn" style="cursor:pointer;" title="Terug naar taalkeuze">
       <span class="brand-dot"></span>
       <span>lennartdv</span>
     </div>
@@ -449,6 +581,30 @@
         </div>
         <span class="menu-card-arrow">›</span>
       </button>
+      <button class="menu-card" id="chooseGermanBtn">
+        <div>
+          <div class="menu-card-title">Duits</div>
+          <div class="menu-card-meta">Neue Kontakte 4 VWO · 5 hoofdstukken</div>
+        </div>
+        <span class="menu-card-arrow">›</span>
+      </button>
+    </div>
+    <div class="filter-row">
+      <label class="switch-label">
+        <input type="checkbox" id="srsToggle" />
+        Slim herhalen (herhaal foute kaarten sneller)
+      </label>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="page-subtitle">Thema:</span>
+        <select id="themeSelect" aria-label="Kies thema">
+          <option value="auto">Automatisch (seizoen)</option>
+          <option value="default">Standaard</option>
+          <option value="winter">Winter</option>
+          <option value="lente">Lente</option>
+          <option value="zomer">Zomer</option>
+          <option value="herfst">Herfst</option>
+        </select>
+      </div>
     </div>
   </section>
 
@@ -496,14 +652,36 @@
         <div class="card-wrapper" id="cardWrapper">
           <div class="card" id="flashcard">
             <div class="card-face front">
+              <div class="card-deco">
+                <div class="lente-vines">
+                  <svg class="lente-branch bl" width="90" height="90" viewBox="0 0 90 90" fill="none">
+                    <path d="M4 86 Q22 52 54 36" stroke="#62806a" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M18 66 Q6 56 14 46 Q24 52 18 66Z" fill="#6b8f74"/>
+                    <path d="M36 48 Q46 34 56 42 Q48 54 36 48Z" fill="#6b8f74"/>
+                    <circle cx="54" cy="35" r="5" fill="#cf879f"/>
+                    <circle cx="54" cy="35" r="2" fill="#e0c389"/>
+                    <circle cx="28" cy="56" r="4" fill="#cf879f"/>
+                  </svg>
+                  <svg class="lente-branch tr" width="90" height="90" viewBox="0 0 90 90" fill="none">
+                    <path d="M4 86 Q22 52 54 36" stroke="#62806a" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M18 66 Q6 56 14 46 Q24 52 18 66Z" fill="#6b8f74"/>
+                    <path d="M36 48 Q46 34 56 42 Q48 54 36 48Z" fill="#6b8f74"/>
+                    <circle cx="54" cy="35" r="5" fill="#cf879f"/>
+                    <circle cx="54" cy="35" r="2" fill="#e0c389"/>
+                  </svg>
+                </div>
+              </div>
               <div class="card-meta">
                 <span id="cardSectionFront"></span>
                 <span id="cardIndexFront"></span>
               </div>
               <div class="card-text" id="frontText"></div>
+              <button class="example-btn" id="exampleBtn" style="display:none;">💡 Voorbeeldzin</button>
+              <div class="example-box" id="exampleBox" style="display:none;"></div>
               <div class="card-hint">Tik of Spatie om te draaien · Swipe ← / →</div>
             </div>
             <div class="card-face back">
+              <div class="card-deco"></div>
               <div class="card-meta">
                 <span id="cardSectionBack"></span>
                 <span id="cardIndexBack"></span>
@@ -529,6 +707,7 @@
   </section>
 
   <script src="data.js"></script>
+  <script src="data_de.js"></script>
   <script>
     // --- Cookie helpers ---
     function setCookie(name, value, days = 365) {
@@ -550,22 +729,28 @@
     }
 
     const ALL_CARDS = [];
-    CHAPTERS.forEach((ch) => {
-      ch.sections.forEach((sec, sIdx) => {
-        sec.cards.forEach((card) => {
-          ALL_CARDS.push({
-            uid: ALL_CARDS.length,
-            chapterId: ch.id,
-            chapterTitle: ch.title,
-            sectionIdx: sIdx,
-            sectionTitle: sec.title,
-            direction: sec.direction,
-            front: card.front,
-            back: card.back
+    function addLangCards(lang, chapters) {
+      chapters.forEach((ch) => {
+        ch.sections.forEach((sec, sIdx) => {
+          sec.cards.forEach((card) => {
+            ALL_CARDS.push({
+              uid: ALL_CARDS.length,
+              lang,
+              chapterId: ch.id,
+              chapterTitle: ch.title,
+              sectionIdx: sIdx,
+              sectionTitle: sec.title,
+              direction: sec.direction,
+              front: card.front,
+              back: card.back,
+              example: card.example || ""
+            });
           });
         });
       });
-    });
+    }
+    addLangCards("en", CHAPTERS);
+    addLangCards("de", CHAPTERS_DE);
 
     const CHUNK_SIZE = 1800;
     function loadProgress() {
@@ -611,19 +796,42 @@
 
     function savePrefs() {
       setCookie("fc_prefs", JSON.stringify({
+        page: pages.study.classList.contains("active") ? "study" : "menu",
+        lang: state.lang,
         chapter: state.chapter,
         section: state.section,
         filter: state.filter,
-        swapped: state.swapped
+        swapped: state.swapped,
+        srs: state.srs,
+        theme: state.theme
       }));
+    }
+
+    function getAutoTheme() {
+      const m = new Date().getMonth() + 1;
+      if (m === 12 || m === 1 || m === 2) return "winter";
+      if (m >= 3 && m <= 5) return "lente";
+      if (m >= 6 && m <= 8) return "zomer";
+      return "herfst";
+    }
+
+    function applyTheme() {
+      const t = state.theme === "auto" ? getAutoTheme() : state.theme;
+      if (t === "default") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", t);
+      activeTheme = t;
+      initParticles();
     }
 
     const prefs = loadPrefs();
     const state = {
+      lang: prefs.lang || "en",
       chapter: prefs.chapter || "all",
       section: prefs.section || "all",
-      filter: prefs.filter || "all",
+      filter: prefs.filter || "todo",
       swapped: Boolean(prefs.swapped),
+      srs: prefs.srs !== undefined ? Boolean(prefs.srs) : true,
+      theme: prefs.theme || "auto",
       shuffled: false,
       known: loadProgress(),
       wrongInRound: new Set(),
@@ -650,19 +858,22 @@
       });
       studyHeaderActions.style.display = name === "study" ? "flex" : "none";
       window.scrollTo(0, 0);
+      savePrefs();
     }
 
     function renderChapterList() {
       const list = document.getElementById("chapterList");
       list.innerHTML = "";
+      const chapters = state.lang === "de" ? CHAPTERS_DE : CHAPTERS;
+      const langCards = ALL_CARDS.filter((c) => c.lang === state.lang);
 
-      const totalKnown = ALL_CARDS.filter((c) => state.known.has(c.uid)).length;
+      const totalKnown = langCards.filter((c) => state.known.has(c.uid)).length;
       const allBtn = document.createElement("button");
       allBtn.className = "menu-card";
       allBtn.innerHTML = `
         <div>
           <div class="menu-card-title">Alle hoofdstukken</div>
-          <div class="menu-card-meta">${totalKnown} / ${ALL_CARDS.length} gekend</div>
+          <div class="menu-card-meta">${totalKnown} / ${langCards.length} gekend</div>
         </div>
         <span class="menu-card-arrow">›</span>
       `;
@@ -675,8 +886,8 @@
       });
       list.appendChild(allBtn);
 
-      CHAPTERS.forEach((ch) => {
-        const chCards = ALL_CARDS.filter((c) => c.chapterId === ch.id);
+      chapters.forEach((ch) => {
+        const chCards = langCards.filter((c) => c.chapterId === ch.id);
         const chKnown = chCards.filter((c) => state.known.has(c.uid)).length;
         const btn = document.createElement("button");
         btn.className = "menu-card";
@@ -704,7 +915,7 @@
       const list = document.getElementById("sectionList");
       list.innerHTML = "";
 
-      const chCards = ALL_CARDS.filter((c) => c.chapterId === ch.id);
+      const chCards = ALL_CARDS.filter((c) => c.lang === state.lang && c.chapterId === ch.id);
       const chKnown = chCards.filter((c) => state.known.has(c.uid)).length;
 
       const allBtn = document.createElement("button");
@@ -753,6 +964,7 @@
 
     function buildDeck() {
       let cards = ALL_CARDS.filter((c) => {
+        if (c.lang !== state.lang) return false;
         if (state.chapter !== "all" && c.chapterId !== state.chapter) return false;
         if (state.section !== "all" && String(c.sectionIdx) !== state.section) return false;
         if (state.filter === "todo" && state.known.has(c.uid)) return false;
@@ -780,6 +992,7 @@
       shuffleBtn.classList.toggle("active", state.shuffled);
 
       const scopeCards = ALL_CARDS.filter((c) => {
+        if (c.lang !== state.lang) return false;
         if (state.chapter !== "all" && c.chapterId !== state.chapter) return false;
         if (state.section !== "all" && String(c.sectionIdx) !== state.section) return false;
         return true;
@@ -824,11 +1037,16 @@
       const frontVal = state.swapped ? card.back : card.front;
       const backVal = state.swapped ? card.front : card.back;
       const dirLabel = state.swapped
-        ? (card.direction === "en-nl" ? "NL → EN (omgedraaid)" : "EN → NL (omgedraaid)")
-        : (card.direction === "en-nl" ? "EN → NL" : "NL → EN");
+        ? (card.direction === "en-nl" ? "NL → EN (omgedraaid)" : card.direction === "nl-en" ? "EN → NL (omgedraaid)" : card.direction === "de-nl" ? "NL → DE (omgedraaid)" : "DE → NL (omgedraaid)")
+        : (card.direction === "en-nl" ? "EN → NL" : card.direction === "nl-en" ? "NL → EN" : card.direction === "de-nl" ? "DE → NL" : "NL → DE");
 
       document.getElementById("frontText").textContent = frontVal;
       document.getElementById("backText").textContent = backVal;
+      const exBtn = document.getElementById("exampleBtn");
+      const exBox = document.getElementById("exampleBox");
+      exBox.style.display = "none";
+      exBox.textContent = card.example || "";
+      exBtn.style.display = card.example ? "inline-block" : "none";
       document.getElementById("cardSectionFront").textContent = `${card.chapterTitle} · ${card.sectionTitle}`;
       document.getElementById("cardSectionBack").textContent = dirLabel;
       document.getElementById("cardIndexFront").textContent = `${state.index + 1} / ${state.deck.length}`;
@@ -842,11 +1060,13 @@
       if (state.deck.length === 0 || state.animating) return;
       state.flipped = !state.flipped;
       document.getElementById("flashcard").classList.toggle("flipped", state.flipped);
+      triggerCardGust(0);
     }
 
     function markCard(known) {
       if (state.deck.length === 0 || state.animating) return;
       state.animating = true;
+      triggerCardGust(known ? 1 : -1);
       const wrapper = document.getElementById("cardWrapper");
       wrapper.classList.add(known ? "exit-right" : "exit-left");
 
@@ -863,6 +1083,13 @@
       setTimeout(() => {
         wrapper.classList.remove("exit-right", "exit-left");
         state.animating = false;
+
+        if (!known && state.srs) {
+          // Spaced repetition: re-insert card 3 positions ahead
+          const insertAt = Math.min(state.index + 4, state.deck.length);
+          state.deck.splice(insertAt, 0, card);
+        }
+
         const isLast = state.index + 1 >= state.deck.length;
 
         if (isLast) {
@@ -901,23 +1128,292 @@
 
     function nextCard() {
       if (state.deck.length === 0 || state.animating) return;
-      state.index = (state.index + 1) % state.deck.length;
-      state.flipped = false;
-      renderStudy(true);
+      state.animating = true;
+      triggerCardGust(1);
+      const wrapper = document.getElementById("cardWrapper");
+      wrapper.classList.add("exit-right");
+      setTimeout(() => {
+        wrapper.classList.remove("exit-right");
+        state.animating = false;
+        state.index = (state.index + 1) % state.deck.length;
+        state.flipped = false;
+        renderStudy(true);
+      }, 220);
     }
 
     function prevCard() {
       if (state.deck.length === 0 || state.animating) return;
-      state.index = (state.index - 1 + state.deck.length) % state.deck.length;
-      state.flipped = false;
-      renderStudy(true);
+      state.animating = true;
+      triggerCardGust(-1);
+      const wrapper = document.getElementById("cardWrapper");
+      wrapper.classList.add("exit-left");
+      setTimeout(() => {
+        wrapper.classList.remove("exit-left");
+        state.animating = false;
+        state.index = (state.index - 1 + state.deck.length) % state.deck.length;
+        state.flipped = false;
+        renderStudy(true);
+      }, 220);
     }
 
     // --- Navigation Events ---
+    document.getElementById("brandHomeBtn").addEventListener("click", () => {
+      showPage("lang");
+    });
+
     document.getElementById("chooseEnglishBtn").addEventListener("click", () => {
+      state.lang = "en";
       renderChapterList();
       showPage("chapter");
     });
+
+    document.getElementById("chooseGermanBtn").addEventListener("click", () => {
+      state.lang = "de";
+      renderChapterList();
+      showPage("chapter");
+    });
+
+    const srsToggle = document.getElementById("srsToggle");
+    srsToggle.checked = state.srs;
+    srsToggle.addEventListener("change", (e) => {
+      state.srs = e.target.checked;
+      savePrefs();
+    });
+
+    const themeSelect = document.getElementById("themeSelect");
+    themeSelect.value = state.theme;
+    themeSelect.addEventListener("change", (e) => {
+      state.theme = e.target.value;
+      applyTheme();
+      savePrefs();
+    });
+
+    document.getElementById("exampleBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const box = document.getElementById("exampleBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    });
+
+    // --- Seasonal Physics Canvas FX ---
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    let activeTheme = "default";
+    let particles = [];
+    let settled = [];
+    let windTime = 0;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    applyTheme();
+
+    function makeParticle(randomY = false) {
+      const y = randomY ? Math.random() * canvas.height : -12;
+      if (activeTheme === "winter") {
+        return {
+          x: Math.random() * canvas.width, y,
+          r: 1.4 + Math.random() * 2.4,
+          vx: 0, vy: 0.45 + Math.random() * 0.65,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.015 + Math.random() * 0.02,
+          amp: 0.35 + Math.random() * 0.45,
+          alpha: 0.35 + Math.random() * 0.5
+        };
+      }
+      if (activeTheme === "herfst") {
+        const colors = ["#b36639", "#9e532b", "#c27c44", "#8a4626"];
+        return {
+          x: Math.random() * canvas.width, y,
+          r: 4.5 + Math.random() * 4.5,
+          vx: 0, vy: 0.55 + Math.random() * 0.65,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.02 + Math.random() * 0.02,
+          amp: 0.7 + Math.random() * 0.8,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.035,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      }
+      if (activeTheme === "lente") {
+        const colors = ["#cf879f", "#dea3b7", "#c47490"];
+        return {
+          x: Math.random() * canvas.width, y,
+          r: 3 + Math.random() * 3,
+          vx: 0.25, vy: 0.4 + Math.random() * 0.5,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.02 + Math.random() * 0.02,
+          amp: 0.5 + Math.random() * 0.6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.03,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        };
+      }
+      if (activeTheme === "zomer") {
+        return {
+          x: Math.random() * canvas.width, y,
+          r: 3.2 + Math.random() * 2.2,
+          vx: 0.22, vy: 0.28 + Math.random() * 0.32,
+          phase: Math.random() * Math.PI * 2,
+          freq: 0.015 + Math.random() * 0.015,
+          amp: 0.45 + Math.random() * 0.5,
+          rot: (Math.random() - 0.5) * 0.5,
+          vrot: (Math.random() - 0.5) * 0.015,
+          alpha: 0.45 + Math.random() * 0.35
+        };
+      }
+      return null;
+    }
+
+    function initParticles() {
+      particles = [];
+      settled = [];
+      const count = activeTheme === "winter" ? 55 : activeTheme === "herfst" ? 28 : activeTheme === "lente" ? 26 : activeTheme === "zomer" ? 26 : 0;
+      for (let i = 0; i < count; i++) {
+        const p = makeParticle(true);
+        if (p) particles.push(p);
+      }
+    }
+
+    function getCardRect() {
+      if (!pages.study.classList.contains("active")) return null;
+      const el = document.getElementById("cardScene");
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 ? r : null;
+    }
+
+    function triggerCardGust(dir) {
+      const rect = getCardRect();
+      const cx = rect ? rect.left + rect.width / 2 : canvas.width / 2;
+      const cy = rect ? rect.top + rect.height / 2 : canvas.height / 2;
+      const windDir = dir !== 0 ? dir : (Math.random() < 0.5 ? -1 : 1);
+
+      // Blow all settled snow/leaves/petals off the card gently!
+      while (settled.length > 0) {
+        const s = settled.pop();
+        s.x = (rect ? rect.left + s.rx : cx) + (Math.random() - 0.5) * 8;
+        s.y = (rect ? rect.top : cy) - 2;
+        s.vx = windDir * (1.1 + Math.random() * 1.4) + (Math.random() - 0.5) * 0.6;
+        s.vy = -(0.5 + Math.random() * 0.9);
+        if (s.vrot !== undefined) s.vrot = (Math.random() - 0.5) * 0.08;
+        particles.push(s);
+      }
+
+      // Apply subtle invisible wind impulse to nearby falling particles
+      for (const p of particles) {
+        const dx = p.x - cx;
+        const dy = p.y - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 360) {
+          const strength = (1 - dist / 360);
+          p.vx += windDir * (1.3 * strength) + (dx > 0 ? 1 : -1) * 0.45 * strength;
+          p.vy -= 0.45 * strength;
+          if (p.vrot !== undefined) p.vrot += windDir * 0.025 * strength;
+        }
+      }
+    }
+
+    function drawParticle(p, x, y) {
+      if (activeTheme === "winter") {
+        ctx.fillStyle = `rgba(216, 232, 248, ${p.alpha})`;
+        ctx.beginPath();
+        ctx.arc(x, y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (activeTheme === "herfst" || activeTheme === "lente") {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = activeTheme === "herfst" ? 0.72 : 0.65;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      } else if (activeTheme === "zomer") {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(p.rot);
+        ctx.strokeStyle = `rgba(226, 236, 240, ${p.alpha})`;
+        ctx.lineWidth = 0.9;
+        for (let a = -0.9; a <= 0.91; a += 0.45) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.sin(a) * p.r * 1.4, -Math.cos(a) * p.r * 1.4);
+          ctx.stroke();
+        }
+        ctx.fillStyle = `rgba(200, 218, 220, ${p.alpha + 0.15})`;
+        ctx.beginPath();
+        ctx.arc(0, p.r * 0.35, 1.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    let lastTs = 0;
+    function animateFX(ts = 0) {
+      const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) * 60 : 1;
+      lastTs = ts;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      windTime += 0.01 * dt;
+      const rect = getCardRect();
+
+      if (activeTheme === "winter" || activeTheme === "herfst" || activeTheme === "lente" || activeTheme === "zomer") {
+        const damp = Math.pow(0.96, dt);
+        const rotDamp = Math.pow(0.985, dt);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.phase += p.freq * dt;
+          const flutter = Math.sin(p.phase) * p.amp;
+          p.vx *= damp;
+          p.vy = Math.min(activeTheme === "zomer" ? 0.55 : activeTheme === "winter" ? 0.85 : 0.95, p.vy + 0.02 * dt);
+          p.x += (p.vx + flutter) * dt;
+          p.y += p.vy * dt;
+          if (p.rot !== undefined) {
+            p.rot += p.vrot * dt;
+            p.vrot *= rotDamp;
+          }
+
+          // Check landing & accumulation on top edge of card
+          if (rect && settled.length < 48 && p.vy > 0 &&
+              p.x >= rect.left + 12 && p.x <= rect.right - 12 &&
+              p.y >= rect.top - 2 && p.y <= rect.top + 6) {
+            settled.push({
+              ...p,
+              rx: p.x - rect.left,
+              ry: -(Math.random() * 2.5)
+            });
+            particles.splice(i, 1);
+            if (particles.length < 50) {
+              const np = makeParticle(false);
+              if (np) particles.push(np);
+            }
+            continue;
+          }
+
+          if (p.y > canvas.height + 14) {
+            p.y = -12;
+            p.x = Math.random() * canvas.width;
+            p.vx = 0;
+          }
+          if (p.x > canvas.width + 14) p.x = -10;
+          if (p.x < -14) p.x = canvas.width + 10;
+
+          drawParticle(p, p.x, p.y);
+        }
+
+        if (rect) {
+          for (const s of settled) {
+            drawParticle(s, rect.left + s.rx, rect.top + s.ry);
+          }
+        }
+      }
+
+      requestAnimationFrame(animateFX);
+    }
+    requestAnimationFrame(animateFX);
 
     document.getElementById("backToLangBtn").addEventListener("click", () => showPage("lang"));
     document.getElementById("backToChapterBtn").addEventListener("click", () => {
@@ -1019,6 +1515,10 @@
         markCard(false);
       }
     });
+
+    if (prefs.page === "study") {
+      startStudy();
+    }
   </script>
 </body>
 </html>
