@@ -171,78 +171,78 @@ const CHAPTERS_DE = [
         "cards": [
           {
             "front": "de held",
-            "back": "der Held [–en] Mein Opa ist für mich ein Vorbild. Er ist mein Held!",
-            "example": ""
+            "back": "der Held [–en]",
+            "example": "Mein Opa ist für mich ein Vorbild. Er ist mein Held!"
           },
           {
             "front": "de relatie",
-            "back": "die Beziehung [–en] Zu meinen Geschwistern habe ich eine gute Beziehung.",
-            "example": ""
+            "back": "die Beziehung [–en]",
+            "example": "Zu meinen Geschwistern habe ich eine gute Beziehung."
           },
           {
             "front": "de vriendengroep",
-            "back": "die Clique [–n] Meine Clique und ich treffen uns oft in der Stadt.",
-            "example": ""
+            "back": "die Clique [–n]",
+            "example": "Meine Clique und ich treffen uns oft in der Stadt."
           },
           {
             "front": "de vriendschap",
-            "back": "die Freundschaft [–en] Was macht eine wahre Freundschaft aus?",
-            "example": ""
+            "back": "die Freundschaft [–en]",
+            "example": "Was macht eine wahre Freundschaft aus?"
           },
           {
             "front": "dik",
-            "back": "dick Ich habe zu viel gegessen, deshalb fühle ich mich jetzt dick.",
-            "example": ""
+            "back": "dick",
+            "example": "Ich habe zu viel gegessen, deshalb fühle ich mich jetzt dick."
           },
           {
             "front": "gespierd",
-            "back": "muskulös Sie mag es nicht, wenn Jungs zu muskulös sind.",
-            "example": ""
+            "back": "muskulös",
+            "example": "Sie mag es nicht, wenn Jungs zu muskulös sind."
           },
           {
             "front": "het lichaam",
-            "back": "der Körper [–] Der Junge da drüben hat einen athletischen Körper.",
-            "example": ""
+            "back": "der Körper [–]",
+            "example": "Der Junge da drüben hat einen athletischen Körper."
           },
           {
             "front": "slank",
-            "back": "schlank Sie ist noch immer schlank, weil sie so oft trainiert.",
-            "example": ""
+            "back": "schlank",
+            "example": "Sie ist noch immer schlank, weil sie so oft trainiert."
           },
           {
             "front": "enthousiast",
-            "back": "begeistert Als er die Tickets für das Spiel bekam, war er richtig begeistert.",
-            "example": ""
+            "back": "begeistert",
+            "example": "Als er die Tickets für das Spiel bekam, war er richtig begeistert."
           },
           {
             "front": "gepassioneerd",
-            "back": "leidenschaftlich Matthias spielt leidenschaftlich Geige.",
-            "example": ""
+            "back": "leidenschaftlich",
+            "example": "Matthias spielt leidenschaftlich Geige."
           },
           {
             "front": "teleurgesteld",
-            "back": "enttäuscht Ich bin nicht sauer auf dich, ich bin nur enttäuscht.",
-            "example": ""
+            "back": "enttäuscht",
+            "example": "Ich bin nicht sauer auf dich, ich bin nur enttäuscht."
           },
           {
             "front": "uitbundig",
-            "back": "stürmisch Nach der langen Reise war die Begrüßung besonders stürmisch.",
-            "example": ""
+            "back": "stürmisch",
+            "example": "Nach der langen Reise war die Begrüßung besonders stürmisch."
           },
           {
             "front": "verdrietig",
-            "back": "traurig Es macht mich traurig, dass du fortgehst.",
-            "example": ""
+            "back": "traurig",
+            "example": "Es macht mich traurig, dass du fortgehst."
           },
           {
             "front": "verontwaardigd",
-            "back": "empört Die Zuschauer reagierten empört auf den Schiri.",
-            "example": ""
+            "back": "empört",
+            "example": "Die Zuschauer reagierten empört auf den Schiri."
           },
           {
             "front": "woedend",
-            "back": "wütend Warum schaust du mich so wütend an?",
-            "example": ""
+            "back": "wütend",
+            "example": "Warum schaust du mich so wütend an?"
           }
         ]
       },
@@ -1356,74 +1356,74 @@ const CHAPTERS_DE = [
         "direction": "nl-de",
         "cards": [
           {
-            "front": "ambitieus ehrgeizig",
-            "back": "In unserer Klasse gibt es viele Schüler, die ehrgeizig sind.",
-            "example": ""
+            "front": "ambitieus",
+            "back": "ehrgeizig",
+            "example": "In unserer Klasse gibt es viele Schüler, die ehrgeizig sind."
           },
           {
-            "front": "argwanend misstrauisch",
-            "back": "Ich bin immer misstrauisch. Ich gehe immer vom Schlimmsten aus.",
-            "example": ""
+            "front": "argwanend",
+            "back": "misstrauisch",
+            "example": "Ich bin immer misstrauisch. Ich gehe immer vom Schlimmsten aus."
           },
           {
-            "front": "attent aufmerksam",
-            "back": "Danke für das tolle Geschenk. Das ist sehr aufmerksam von dir!",
-            "example": ""
+            "front": "attent",
+            "back": "aufmerksam",
+            "example": "Danke für das tolle Geschenk. Das ist sehr aufmerksam von dir!"
           },
           {
-            "front": "behulpzaam hilfsbereit",
-            "back": "Wären alle Leute auf der Welt nur so hilfsbereit wie du.",
-            "example": ""
+            "front": "behulpzaam",
+            "back": "hilfsbereit",
+            "example": "Wären alle Leute auf der Welt nur so hilfsbereit wie du."
           },
           {
-            "front": "beleefd höflich",
-            "back": "Höflich lehnte er die Einladung ab und blieb das Wochenende zu Hause.",
-            "example": ""
+            "front": "beleefd",
+            "back": "höflich",
+            "example": "Höflich lehnte er die Einladung ab und blieb das Wochenende zu Hause."
           },
           {
-            "front": "betrouwbaar zuverlässig",
-            "back": "Für diesen Job brauchen sie einen neuen Mitarbeiter, der zuverlässig ist.",
-            "example": ""
+            "front": "betrouwbaar",
+            "back": "zuverlässig",
+            "example": "Für diesen Job brauchen sie einen neuen Mitarbeiter, der zuverlässig ist."
           },
           {
-            "front": "eerlijk ehrlich",
-            "back": "Du kannst einfach ehrlich sein und sagen, was du von diesem Vorschlag findest.",
-            "example": ""
+            "front": "eerlijk",
+            "back": "ehrlich",
+            "example": "Du kannst einfach ehrlich sein und sagen, was du von diesem Vorschlag findest."
           },
           {
-            "front": "grappig witzig",
-            "back": "Der Komiker ist ganz witzig. Man muss sofort lachen, wenn seine Show anfängt.",
-            "example": ""
+            "front": "grappig",
+            "back": "witzig",
+            "example": "Der Komiker ist ganz witzig. Man muss sofort lachen, wenn seine Show anfängt."
           },
           {
-            "front": "jaloers eifersüchtig",
-            "back": "Mein Freund ist eifersüchtig, wenn ich mich mit anderen Jungs unterhalte.",
-            "example": ""
+            "front": "jaloers",
+            "back": "eifersüchtig",
+            "example": "Mein Freund ist eifersüchtig, wenn ich mich mit anderen Jungs unterhalte."
           },
           {
-            "front": "lui faul",
-            "back": "Dein Bruder ist faul. Er liegt den ganzen Tag im Bett.",
-            "example": ""
+            "front": "lui",
+            "back": "faul",
+            "example": "Dein Bruder ist faul. Er liegt den ganzen Tag im Bett."
           },
           {
-            "front": "vastbesloten entschlossen",
-            "back": "Entschlossen sagte sie ihrem Freund: „Ich will dich heiraten.“",
-            "example": ""
+            "front": "vastbesloten",
+            "back": "entschlossen",
+            "example": "Entschlossen sagte sie ihrem Freund: „Ich will dich heiraten.“"
           },
           {
-            "front": "verlegen schüchtern",
-            "back": "Karen ist schüchtern. Sie steht in der Ecke und spricht mit niemandem.",
-            "example": ""
+            "front": "verlegen",
+            "back": "schüchtern",
+            "example": "Karen ist schüchtern. Sie steht in der Ecke und spricht mit niemandem."
           },
           {
-            "front": "verwaand eingebildet",
-            "back": "Meine Stiefmutter ist eingebildet. Ich weiß nicht, wie ich damit umgehen soll.",
-            "example": ""
+            "front": "verwaand",
+            "back": "eingebildet",
+            "example": "Meine Stiefmutter ist eingebildet. Ich weiß nicht, wie ich damit umgehen soll."
           },
           {
-            "front": "vol begrip verständnisvoll",
-            "back": "Danke. Du reagierst immer sehr verständnisvoll. Das schätze ich sehr.",
-            "example": ""
+            "front": "vol begrip",
+            "back": "verständnisvoll",
+            "example": "Danke. Du reagierst immer sehr verständnisvoll. Das schätze ich sehr."
           }
         ]
       },
@@ -1799,79 +1799,79 @@ const CHAPTERS_DE = [
         "direction": "nl-de",
         "cards": [
           {
-            "front": "de asperge der Spargel",
-            "back": "Der Spargel wird oft mit Ei und Schinken gegessen.",
-            "example": ""
+            "front": "de asperge",
+            "back": "der Spargel",
+            "example": "Der Spargel wird oft mit Ei und Schinken gegessen."
           },
           {
-            "front": "doorbakken durchgebraten",
-            "back": "Ich esse das Fleisch am liebsten durchgebraten.",
-            "example": ""
+            "front": "doorbakken",
+            "back": "durchgebraten",
+            "example": "Ich esse das Fleisch am liebsten durchgebraten."
           },
           {
-            "front": "frituren frittieren",
-            "back": "Wir können die Pommes im Backofen backen oder frittieren.",
-            "example": ""
+            "front": "frituren",
+            "back": "frittieren",
+            "example": "Wir können die Pommes im Backofen backen oder frittieren."
           },
           {
-            "front": "de kalkoen das Putenfleisch",
-            "back": "Putenfleisch wird oft mit Hühnerfleisch verglichen.",
-            "example": ""
+            "front": "de kalkoen",
+            "back": "das Putenfleisch",
+            "example": "Putenfleisch wird oft mit Hühnerfleisch verglichen."
           },
           {
-            "front": "kruiden würzen",
-            "back": "Die Gäste würzen ihren Tomatensaft mit Salz und Tabasco.",
-            "example": ""
+            "front": "kruiden",
+            "back": "würzen",
+            "example": "Die Gäste würzen ihren Tomatensaft mit Salz und Tabasco."
           },
           {
-            "front": "de paddenstoel der Pilz [–e]",
-            "back": "Im Wald fanden wir einen riesigen Pilz.",
-            "example": ""
+            "front": "de paddenstoel",
+            "back": "der Pilz [–e]",
+            "example": "Im Wald fanden wir einen riesigen Pilz."
           },
           {
-            "front": "de peen die Möhre [–n]",
-            "back": "Ich habe die Möhre für den Eintopf schon geschnitten.",
-            "example": ""
+            "front": "de peen",
+            "back": "die Möhre [–n]",
+            "example": "Ich habe die Möhre für den Eintopf schon geschnitten."
           },
           {
-            "front": "de pinda die Erdnuss [¨–e]",
-            "back": "Der Vogel frisst die Erdnuss aus der Schale.",
-            "example": ""
+            "front": "de pinda",
+            "back": "die Erdnuss [¨–e]",
+            "example": "Der Vogel frisst die Erdnuss aus der Schale."
           },
           {
-            "front": "rauw roh",
-            "back": "Tatar wird immer roh gegessen.",
-            "example": ""
+            "front": "rauw",
+            "back": "roh",
+            "example": "Tatar wird immer roh gegessen."
           },
           {
-            "front": "de saus die Soße [–n]",
-            "back": "Welche Soße möchten Sie zu Ihrem Schweinefilet?",
-            "example": ""
+            "front": "de saus",
+            "back": "die Soße [–n]",
+            "example": "Welche Soße möchten Sie zu Ihrem Schweinefilet?"
           },
           {
-            "front": "smaken schmecken",
-            "back": "Uns schmecken diese Vorspeisen nicht.",
-            "example": ""
+            "front": "smaken",
+            "back": "schmecken",
+            "example": "Uns schmecken diese Vorspeisen nicht."
           },
           {
-            "front": "de spinazie der Spinat",
-            "back": "Wir essen Spinat mit Salzkartoffeln oder Spiegeleiern.",
-            "example": ""
+            "front": "de spinazie",
+            "back": "der Spinat",
+            "example": "Wir essen Spinat mit Salzkartoffeln oder Spiegeleiern."
           },
           {
-            "front": "de spruitjes der Rosenkohl",
-            "back": "Manche kleinen Kinder mögen keinen Rosenkohl.",
-            "example": ""
+            "front": "de spruitjes",
+            "back": "der Rosenkohl",
+            "example": "Manche kleinen Kinder mögen keinen Rosenkohl."
           },
           {
-            "front": "de tonijn der Thunfisch [–e]",
-            "back": "Er bestellt Tagliatelle mit Thunfisch, Zwiebeln und Oliven.",
-            "example": ""
+            "front": "de tonijn",
+            "back": "der Thunfisch [–e]",
+            "example": "Er bestellt Tagliatelle mit Thunfisch, Zwiebeln und Oliven."
           },
           {
-            "front": "de zeevruchten die Meeresfrüchte",
-            "back": "An der Küste werden oft Meeresfrüchte wie Garnelen und Muscheln serviert.",
-            "example": ""
+            "front": "de zeevruchten",
+            "back": "die Meeresfrüchte",
+            "example": "An der Küste werden oft Meeresfrüchte wie Garnelen und Muscheln serviert."
           }
         ]
       },
@@ -2148,79 +2148,79 @@ const CHAPTERS_DE = [
         "direction": "nl-de",
         "cards": [
           {
-            "front": "de enkel der Knöchel [–]",
-            "back": "Mein Knöchel ist gebrochen und ich bekomme einen Gips für sechs Wochen.",
-            "example": ""
+            "front": "de enkel",
+            "back": "der Knöchel [–]",
+            "example": "Mein Knöchel ist gebrochen und ich bekomme einen Gips für sechs Wochen."
           },
           {
-            "front": "het gewricht das Gelenk [–e]",
-            "back": "Das Gelenk ist eine bewegliche Verbindung zwischen Knochen.",
-            "example": ""
+            "front": "het gewricht",
+            "back": "das Gelenk [–e]",
+            "example": "Das Gelenk ist eine bewegliche Verbindung zwischen Knochen."
           },
           {
-            "front": "de koorts das Fieber",
-            "back": "Hast du Fieber? Bleib dann im Bett und ruhe dich gut aus.",
-            "example": ""
+            "front": "de koorts",
+            "back": "das Fieber",
+            "example": "Hast du Fieber? Bleib dann im Bett und ruhe dich gut aus."
           },
           {
-            "front": "het koud hebben frieren",
-            "back": "Frauen frieren schneller als Männer",
-            "example": ""
+            "front": "het koud hebben",
+            "back": "frieren",
+            "example": "Frauen frieren schneller als Männer"
           },
           {
-            "front": "het medicijn das Medikament [–e]",
-            "back": "Dieses Medikament hilft schnell gegen Übelkeit.",
-            "example": ""
+            "front": "het medicijn",
+            "back": "das Medikament [–e]",
+            "example": "Dieses Medikament hilft schnell gegen Übelkeit."
           },
           {
-            "front": "de ontsteking die Entzündung [–en]",
-            "back": "Ich wurde trotz einer Entzündung am rechten Fuß operiert.",
-            "example": ""
+            "front": "de ontsteking",
+            "back": "die Entzündung [–en]",
+            "example": "Ich wurde trotz einer Entzündung am rechten Fuß operiert."
           },
           {
-            "front": "overgeven sich erbrechen",
-            "back": "Menschen, die reisekrank sind, erbrechen sich oft im Auto.",
-            "example": ""
+            "front": "overgeven",
+            "back": "sich erbrechen",
+            "example": "Menschen, die reisekrank sind, erbrechen sich oft im Auto."
           },
           {
-            "front": "de pijn die Schmerzen",
-            "back": "Können Sie mir sagen, wo die Schmerzen am heftigsten sind?",
-            "example": ""
+            "front": "de pijn",
+            "back": "die Schmerzen",
+            "example": "Können Sie mir sagen, wo die Schmerzen am heftigsten sind?"
           },
           {
-            "front": "trillen zittern",
-            "back": "Meine Arme und Beine zittern, weil ich ganz müde bin.",
-            "example": ""
+            "front": "trillen",
+            "back": "zittern",
+            "example": "Meine Arme und Beine zittern, weil ich ganz müde bin."
           },
           {
-            "front": "de schouder die Schulter [–n]",
-            "back": "Die linke Schulter meiner Schwester ist ganz blau. Sie ist gefallen.",
-            "example": ""
+            "front": "de schouder",
+            "back": "die Schulter [–n]",
+            "example": "Die linke Schulter meiner Schwester ist ganz blau. Sie ist gefallen."
           },
           {
-            "front": "slikken schlucken",
-            "back": "Du sollst jeden Tag zwei Tabletten schlucken.",
-            "example": ""
+            "front": "slikken",
+            "back": "schlucken",
+            "example": "Du sollst jeden Tag zwei Tabletten schlucken."
           },
           {
-            "front": "de spier der Muskel [–n]",
-            "back": "Jeder Muskel ist ruhig und entspannt.",
-            "example": ""
+            "front": "de spier",
+            "back": "der Muskel [–n]",
+            "example": "Jeder Muskel ist ruhig und entspannt."
           },
           {
-            "front": "kou vatten sich erkälten",
-            "back": "Ziehen Sie eine Jacke an, Frau Meinke, sonst erkälten Sie sich noch!",
-            "example": ""
+            "front": "kou vatten",
+            "back": "sich erkälten",
+            "example": "Ziehen Sie eine Jacke an, Frau Meinke, sonst erkälten Sie sich noch!"
           },
           {
-            "front": "verdwijnen verschwinden",
-            "back": "Die Beule sollte innerhalb von zwei Tagen verschwinden.",
-            "example": ""
+            "front": "verdwijnen",
+            "back": "verschwinden",
+            "example": "Die Beule sollte innerhalb von zwei Tagen verschwinden."
           },
           {
-            "front": "het voorhoofd die Stirn [–en]",
-            "back": "Er wischte sich den Schweiß mit einem Taschentuch von der Stirn.",
-            "example": ""
+            "front": "het voorhoofd",
+            "back": "die Stirn [–en]",
+            "example": "Er wischte sich den Schweiß mit einem Taschentuch von der Stirn."
           }
         ]
       },
@@ -2580,79 +2580,79 @@ const CHAPTERS_DE = [
         "direction": "nl-de",
         "cards": [
           {
-            "front": "de bankrekening das Konto [Konten]",
-            "back": "Hat der Kunde bereits das Geld auf das Konto überwiesen?",
-            "example": ""
+            "front": "de bankrekening",
+            "back": "das Konto [Konten]",
+            "example": "Hat der Kunde bereits das Geld auf das Konto überwiesen?"
           },
           {
-            "front": "de bestelling die Bestellung [–en]",
-            "back": "Auf der Webseite kannst du ganz einfach eine Bestellung machen.",
-            "example": ""
+            "front": "de bestelling",
+            "back": "die Bestellung [–en]",
+            "example": "Auf der Webseite kannst du ganz einfach eine Bestellung machen."
           },
           {
-            "front": "de bon der Kassenzettel [–]",
-            "back": "„Brauchen Sie einen Kassenzettel?“ fragte die Kassiererin.",
-            "example": ""
+            "front": "de bon",
+            "back": "der Kassenzettel [–]",
+            "example": "„Brauchen Sie einen Kassenzettel?“ fragte die Kassiererin."
           },
           {
-            "front": "goedkoop preisgünstig",
-            "back": "Dieser Fernseher ist hier preisgünstig. Im Internet war er viel teurer.",
-            "example": ""
+            "front": "goedkoop",
+            "back": "preisgünstig",
+            "example": "Dieser Fernseher ist hier preisgünstig. Im Internet war er viel teurer."
           },
           {
-            "front": "inkopen einkaufen",
-            "back": "Was muss ich heute noch im Supermarkt einkaufen?",
-            "example": ""
+            "front": "inkopen",
+            "back": "einkaufen",
+            "example": "Was muss ich heute noch im Supermarkt einkaufen?"
           },
           {
-            "front": "de kleding die Klamotten",
-            "back": "Diese Klamotten sehen ganz schick aus, oder?",
-            "example": ""
+            "front": "de kleding",
+            "back": "die Klamotten",
+            "example": "Diese Klamotten sehen ganz schick aus, oder?"
           },
           {
-            "front": "de korting der Rabatt [–e]",
-            "back": "Im Winterschlussverkauf werden die Jacken mit 50% Rabatt verkauft.",
-            "example": ""
+            "front": "de korting",
+            "back": "der Rabatt [–e]",
+            "example": "Im Winterschlussverkauf werden die Jacken mit 50% Rabatt verkauft."
           },
           {
-            "front": "de winkel das Geschäft [–e]",
-            "back": "Findest du, dass ein Second-Hand-Geschäft kommerziell ist?",
-            "example": ""
+            "front": "de winkel",
+            "back": "das Geschäft [–e]",
+            "example": "Findest du, dass ein Second-Hand-Geschäft kommerziell ist?"
           },
           {
-            "front": "de levering die Lieferung [–en]",
-            "back": "Die Lieferung der Produkte hat sich leider um einen Tag verzögert.",
-            "example": ""
+            "front": "de levering",
+            "back": "die Lieferung [–en]",
+            "example": "Die Lieferung der Produkte hat sich leider um einen Tag verzögert."
           },
           {
-            "front": "omruilen umtauschen",
-            "back": "Ich möchte gerne diese Hose umtauschen.",
-            "example": ""
+            "front": "omruilen",
+            "back": "umtauschen",
+            "example": "Ich möchte gerne diese Hose umtauschen."
           },
           {
-            "front": "rondkomen van auskommen mit",
-            "back": "Wir kommen mit unseremTaschengeld nicht aus.",
-            "example": ""
+            "front": "rondkomen van",
+            "back": "auskommen mit",
+            "example": "Wir kommen mit unseremTaschengeld nicht aus."
           },
           {
-            "front": "het salaris das Gehalt [¨–er]",
-            "back": "Das Gehalt des Arztes beträgt etwa 10.000 Euro im Monat.",
-            "example": ""
+            "front": "het salaris",
+            "back": "das Gehalt [¨–er]",
+            "example": "Das Gehalt des Arztes beträgt etwa 10.000 Euro im Monat."
           },
           {
-            "front": "terugsturen zurücksenden",
-            "back": "Sie können den Brief an den Empfänger zurücksenden.",
-            "example": ""
+            "front": "terugsturen",
+            "back": "zurücksenden",
+            "example": "Sie können den Brief an den Empfänger zurücksenden."
           },
           {
-            "front": "zich veroorloven sich leisten",
-            "back": "Dirk kann sich einen Urlaub im Moment nicht leisten.",
-            "example": ""
+            "front": "zich veroorloven",
+            "back": "sich leisten",
+            "example": "Dirk kann sich einen Urlaub im Moment nicht leisten."
           },
           {
-            "front": "verkwisten verschwenden",
-            "back": "Manche Leute verschwenden Wasser, andere Geld.",
-            "example": ""
+            "front": "verkwisten",
+            "back": "verschwenden",
+            "example": "Manche Leute verschwenden Wasser, andere Geld."
           }
         ]
       },
@@ -2937,79 +2937,79 @@ const CHAPTERS_DE = [
         "direction": "nl-de",
         "cards": [
           {
-            "front": "de deeltijdbaan die Teilzeitstelle [–n]",
-            "back": "Meine Mutter hat eine Teilzeitstelle im Krankenhaus.",
-            "example": ""
+            "front": "de deeltijdbaan",
+            "back": "die Teilzeitstelle [–n]",
+            "example": "Meine Mutter hat eine Teilzeitstelle im Krankenhaus."
           },
           {
-            "front": "de voltijdbaan die Vollzeitstelle [–n]",
-            "back": "Sein Vater hat eine Vollzeitstelle in einer Schule.",
-            "example": ""
+            "front": "de voltijdbaan",
+            "back": "die Vollzeitstelle [–n]",
+            "example": "Sein Vater hat eine Vollzeitstelle in einer Schule."
           },
           {
-            "front": "de werkgever der Arbeitgeber [–]",
-            "back": "Mein neuer Arbeitgeber zahlt meinen Lohn nicht aus.",
-            "example": ""
+            "front": "de werkgever",
+            "back": "der Arbeitgeber [–]",
+            "example": "Mein neuer Arbeitgeber zahlt meinen Lohn nicht aus."
           },
           {
-            "front": "de werknemer der Arbeitnehmer [–]",
-            "back": "Der Arbeitnehmer hat sich wegen Migräne krankgemeldet.",
-            "example": ""
+            "front": "de werknemer",
+            "back": "der Arbeitnehmer [–]",
+            "example": "Der Arbeitnehmer hat sich wegen Migräne krankgemeldet."
           },
           {
-            "front": "werkzaam tätig",
-            "back": "Sie ist im Moment in einem Schuhgeschäft tätig.",
-            "example": ""
+            "front": "werkzaam",
+            "back": "tätig",
+            "example": "Sie ist im Moment in einem Schuhgeschäft tätig."
           },
           {
-            "front": "solliciteren naar sich bewerben um",
-            "back": "Die Schüler bewerben sich um einen Ferienjob.",
-            "example": ""
+            "front": "solliciteren naar",
+            "back": "sich bewerben um",
+            "example": "Die Schüler bewerben sich um einen Ferienjob."
           },
           {
-            "front": "het cv der Lebenslauf [¨–e]",
-            "back": "Sie finden meinen Lebenslauf im Anhang.",
-            "example": ""
+            "front": "het cv",
+            "back": "der Lebenslauf [¨–e]",
+            "example": "Sie finden meinen Lebenslauf im Anhang."
           },
           {
-            "front": "de bijlage (bij e-mail) der Anhang [¨–e]",
-            "back": "Warum kann ich den Anhang dieser E-Mail nicht öffnen?",
-            "example": ""
+            "front": "de bijlage (bij e-mail)",
+            "back": "der Anhang [¨–e]",
+            "example": "Warum kann ich den Anhang dieser E-Mail nicht öffnen?"
           },
           {
-            "front": "de opleiding die Ausbildung [–en]",
-            "back": "Eine gute Ausbildung ist wichtig für einen beruflichen Erfolg.",
-            "example": ""
+            "front": "de opleiding",
+            "back": "die Ausbildung [–en]",
+            "example": "Eine gute Ausbildung ist wichtig für einen beruflichen Erfolg."
           },
           {
-            "front": "de stage das Praktikum [–a]",
-            "back": "Das Praktikum mache ich am liebsten im Ausland.",
-            "example": ""
+            "front": "de stage",
+            "back": "das Praktikum [–a]",
+            "example": "Das Praktikum mache ich am liebsten im Ausland."
           },
           {
-            "front": "hartstochtelijk leidenschaftlich",
-            "back": "Wir brauchen jemanden, der leidenschaftlich an diesem Projekt arbeitet.",
-            "example": ""
+            "front": "hartstochtelijk",
+            "back": "leidenschaftlich",
+            "example": "Wir brauchen jemanden, der leidenschaftlich an diesem Projekt arbeitet."
           },
           {
-            "front": "behulpzaam hilfsbereit",
-            "back": "Meine Kollegen sind immer sehr hilfsbereit.",
-            "example": ""
+            "front": "behulpzaam",
+            "back": "hilfsbereit",
+            "example": "Meine Kollegen sind immer sehr hilfsbereit."
           },
           {
-            "front": "ijverig fleißig",
-            "back": "Sie arbeitet fleißig an ihren Hausaufgaben.",
-            "example": ""
+            "front": "ijverig",
+            "back": "fleißig",
+            "example": "Sie arbeitet fleißig an ihren Hausaufgaben."
           },
           {
-            "front": "prestatiegericht leistungsorientiert",
-            "back": "Peter ist zu leistungsorientiert. Er gönnt sich nie eine Pause.",
-            "example": ""
+            "front": "prestatiegericht",
+            "back": "leistungsorientiert",
+            "example": "Peter ist zu leistungsorientiert. Er gönnt sich nie eine Pause."
           },
           {
-            "front": "nauwkeurig gewissenhaft",
-            "back": "Er überprüft in seiner Arbeit alles sehr gewissenhaft.",
-            "example": ""
+            "front": "nauwkeurig",
+            "back": "gewissenhaft",
+            "example": "Er überprüft in seiner Arbeit alles sehr gewissenhaft."
           }
         ]
       },
@@ -3366,79 +3366,79 @@ const CHAPTERS_DE = [
         "direction": "nl-de",
         "cards": [
           {
-            "front": "het avontuur das Abenteuer [–]",
-            "back": "Es wird Zeit, mal wieder ein neues Abenteuer zu erleben.",
-            "example": ""
+            "front": "het avontuur",
+            "back": "das Abenteuer [–]",
+            "example": "Es wird Zeit, mal wieder ein neues Abenteuer zu erleben."
           },
           {
-            "front": "bang zijn sich fürchten vor",
-            "back": "In der Nacht fürchten sie sich vor Wildtieren.",
-            "example": ""
+            "front": "bang zijn",
+            "back": "sich fürchten vor",
+            "example": "In der Nacht fürchten sie sich vor Wildtieren."
           },
           {
-            "front": "beleven erleben",
-            "back": "Man muss nicht weit fahren, um neue Sachen zu erleben.",
-            "example": ""
+            "front": "beleven",
+            "back": "erleben",
+            "example": "Man muss nicht weit fahren, um neue Sachen zu erleben."
           },
           {
-            "front": "het bos der Wald [¨–er]",
-            "back": "Es leben viele unterschiedliche Tiere in diesem Wald.",
-            "example": ""
+            "front": "het bos",
+            "back": "der Wald [¨–er]",
+            "example": "Es leben viele unterschiedliche Tiere in diesem Wald."
           },
           {
-            "front": "de heuvel der Hügel [–]",
-            "back": "Vom Hügel haben wir einen wunderschönen Blick auf das Tal.",
-            "example": ""
+            "front": "de heuvel",
+            "back": "der Hügel [–]",
+            "example": "Vom Hügel haben wir einen wunderschönen Blick auf das Tal."
           },
           {
-            "front": "in de buurt in der Nähe",
-            "back": "Der Gletscher ist in der Nähe unseres Hotels.",
-            "example": ""
+            "front": "in de buurt",
+            "back": "in der Nähe",
+            "example": "Der Gletscher ist in der Nähe unseres Hotels."
           },
           {
-            "front": "kamperen zelten",
-            "back": "Wollen wir diesen Sommer im Schwarzwald zelten ?",
-            "example": ""
+            "front": "kamperen",
+            "back": "zelten",
+            "example": "Wollen wir diesen Sommer im Schwarzwald zelten ?"
           },
           {
-            "front": "het meer der See [–n]",
-            "back": "Inmitten der Alpen ist der Genfer See ein wahres Binnenmeer.",
-            "example": ""
+            "front": "het meer",
+            "back": "der See [–n]",
+            "example": "Inmitten der Alpen ist der Genfer See ein wahres Binnenmeer."
           },
           {
-            "front": "de mist der Nebel",
-            "back": "Der Nebel ist so dicht, dass wir kaum was sehen können.",
-            "example": ""
+            "front": "de mist",
+            "back": "der Nebel",
+            "example": "Der Nebel ist so dicht, dass wir kaum was sehen können."
           },
           {
-            "front": "saai langweilig",
-            "back": "Findest du dieses Dorf auch langweilig? Hier ist nichts los.",
-            "example": ""
+            "front": "saai",
+            "back": "langweilig",
+            "example": "Findest du dieses Dorf auch langweilig? Hier ist nichts los."
           },
           {
-            "front": "de streek die Gegend [–en]",
-            "back": "Diese Gegend in Italien soll unglaublich schön sein.",
-            "example": ""
+            "front": "de streek",
+            "back": "die Gegend [–en]",
+            "example": "Diese Gegend in Italien soll unglaublich schön sein."
           },
           {
-            "front": "verdwalen sich verlaufen",
-            "back": "Meine Eltern verlaufen sich oft und fragen dann nach dem Weg.",
-            "example": ""
+            "front": "verdwalen",
+            "back": "sich verlaufen",
+            "example": "Meine Eltern verlaufen sich oft und fragen dann nach dem Weg."
           },
           {
-            "front": "de wandeling der Spaziergang [¨–e]",
-            "back": "Beim Spaziergang durch den Wald sah ich einen Bären.",
-            "example": ""
+            "front": "de wandeling",
+            "back": "der Spaziergang [¨–e]",
+            "example": "Beim Spaziergang durch den Wald sah ich einen Bären."
           },
           {
-            "front": "de weg kennen sich auskennen",
-            "back": "Glauben Sie, dass Sie sich in dieser Stadt gut auskennen?",
-            "example": ""
+            "front": "de weg kennen",
+            "back": "sich auskennen",
+            "example": "Glauben Sie, dass Sie sich in dieser Stadt gut auskennen?"
           },
           {
-            "front": "zin hebben Bock haben",
-            "back": "Meine Freunde haben keinen Bock auf Klettern und Abseilen.",
-            "example": ""
+            "front": "zin hebben",
+            "back": "Bock haben",
+            "example": "Meine Freunde haben keinen Bock auf Klettern und Abseilen."
           }
         ]
       },
@@ -3734,78 +3734,78 @@ const CHAPTERS_DE = [
         "cards": [
           {
             "front": "de airco",
-            "back": "die Klimaanlage [–n] Ich habe im Auto geschwitzt, weil die Klimaanlage nicht funktionierte.",
-            "example": ""
+            "back": "die Klimaanlage [–n]",
+            "example": "Ich habe im Auto geschwitzt, weil die Klimaanlage nicht funktionierte."
           },
           {
             "front": "de all-in-reis",
-            "back": "die Pauschalreise [–n] Wo findet man eine Pauschalreise nach Mallorca zum Bestpreis?",
-            "example": ""
+            "back": "die Pauschalreise [–n]",
+            "example": "Wo findet man eine Pauschalreise nach Mallorca zum Bestpreis?"
           },
           {
             "front": "boeken",
-            "back": "buchen Würden Sie uns bitte einen Platz in der Oper buchen?",
-            "example": ""
+            "back": "buchen",
+            "example": "Würden Sie uns bitte einen Platz in der Oper buchen?"
           },
           {
             "front": "het draadloos internet",
-            "back": "das WLAN WLAN ist in dieser Jugendherberge verfügbar.",
-            "example": ""
+            "back": "das WLAN",
+            "example": "WLAN ist in dieser Jugendherberge verfügbar."
           },
           {
             "front": "de folder",
-            "back": "der Prospekt [–e] Ich habe die neuesten Angebote im Prospekt gelesen.",
-            "example": ""
+            "back": "der Prospekt [–e]",
+            "example": "Ich habe die neuesten Angebote im Prospekt gelesen."
           },
           {
             "front": "de heenreis",
-            "back": "die Hinfahrt Die Hinfahrt nach Kroatien dauerte zehn Stunden.",
-            "example": ""
+            "back": "die Hinfahrt",
+            "example": "Die Hinfahrt nach Kroatien dauerte zehn Stunden."
           },
           {
             "front": "inchecken",
-            "back": "einchecken Sie dürfen pro Person 20 kg Gepäck einchecken.",
-            "example": ""
+            "back": "einchecken",
+            "example": "Sie dürfen pro Person 20 kg Gepäck einchecken."
           },
           {
             "front": "inclusief",
-            "back": "im Preis enthalten Sind Getränke und Trinkgelder bei Kreuzfahrten im Preis enthalten?",
-            "example": ""
+            "back": "im Preis enthalten",
+            "example": "Sind Getränke und Trinkgelder bei Kreuzfahrten im Preis enthalten?"
           },
           {
             "front": "het oordopje",
-            "back": "der Ohrenstöpsel [–] Der Ohrenstöpsel im rechten Ohr funktioniert nicht richtig.",
-            "example": ""
+            "back": "der Ohrenstöpsel [–]",
+            "example": "Der Ohrenstöpsel im rechten Ohr funktioniert nicht richtig."
           },
           {
             "front": "ruim",
-            "back": "geräumig Das Appartement im Obergeschoss ist sehr geräumig. Hier können bestimmt sechs Leute schlafen.",
-            "example": ""
+            "back": "geräumig",
+            "example": "Das Appartement im Obergeschoss ist sehr geräumig. Hier können bestimmt sechs Leute schlafen."
           },
           {
             "front": "de touroperator",
-            "back": "der Reiseveranstalter [–] Der Reiseveranstalter meldet für diese Reise eine Preiserhöhung von 50 Euro.",
-            "example": ""
+            "back": "der Reiseveranstalter [–]",
+            "example": "Der Reiseveranstalter meldet für diese Reise eine Preiserhöhung von 50 Euro."
           },
           {
             "front": "de tweepersoonskamer",
-            "back": "das Doppelzimmer [–] Am liebsten übernachten wir in einem Doppelzimmer.",
-            "example": ""
+            "back": "das Doppelzimmer [–]",
+            "example": "Am liebsten übernachten wir in einem Doppelzimmer."
           },
           {
             "front": "het verblijf",
-            "back": "die Unterkunft [¨–e] Wir suchten uns eine angenehme Unterkunft in den Bergen.",
-            "example": ""
+            "back": "die Unterkunft [¨–e]",
+            "example": "Wir suchten uns eine angenehme Unterkunft in den Bergen."
           },
           {
             "front": "vertrekken",
-            "back": "abreisen Wir werden erst in einer Woche nach Ungarn abreisen.",
-            "example": ""
+            "back": "abreisen",
+            "example": "Wir werden erst in einer Woche nach Ungarn abreisen."
           },
           {
             "front": "het volpension",
-            "back": "die Vollpension Der Aufpreis für die Vollpension beträgt zehn Euro pro Person.",
-            "example": ""
+            "back": "die Vollpension",
+            "example": "Der Aufpreis für die Vollpension beträgt zehn Euro pro Person."
           }
         ]
       },
