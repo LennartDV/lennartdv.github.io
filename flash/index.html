@@ -1009,8 +1009,9 @@
 
       if (state.deck.length === 0) {
         cardContainer.innerHTML = `<div class="empty-state">
-          <h3>Geen kaarten in deze selectie</h3>
-          <p>Ga terug naar het menu om een ander filter of hoofdstuk te kiezen.</p>
+          <h3>Alles geleerd! ✓</h3>
+          <p>Je hebt alle kaarten in deze selectie onder de knie.</p>
+          <button class="icon-btn" style="margin-top:14px;" onclick="restartFullSet()">↻ Herstart deze set</button>
         </div>`;
         actionButtons.style.display = "none";
         return;
@@ -1122,6 +1123,13 @@
     }
 
     function restartFullSet() {
+      ALL_CARDS.forEach((c) => {
+        if (c.lang !== state.lang) return;
+        if (state.chapter !== "all" && c.chapterId !== state.chapter) return;
+        if (state.section !== "all" && String(c.sectionIdx) !== state.section) return;
+        state.known.delete(c.uid);
+      });
+      saveProgress(state.known);
       state.index = 0;
       buildDeck();
     }
