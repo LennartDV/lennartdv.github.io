@@ -1091,8 +1091,12 @@
           state.deck.splice(insertAt, 0, card);
         }
 
-        const isLast = state.index + 1 >= state.deck.length;
+        if ((state.filter === "todo" && known) || (state.filter === "known" && !known)) {
+          buildDeck();
+          return;
+        }
 
+        const isLast = state.index + 1 >= state.deck.length;
         if (isLast) {
           if (state.wrongInRound.size > 0) {
             state.deck = state.deck.filter((c) => state.wrongInRound.has(c.uid));
@@ -1112,13 +1116,9 @@
           return;
         }
 
-        if ((state.filter === "todo" && known) || (state.filter === "known" && !known)) {
-          buildDeck();
-        } else {
-          state.index++;
-          state.flipped = false;
-          renderStudy(true);
-        }
+        state.index++;
+        state.flipped = false;
+        renderStudy(true);
       }, 220);
     }
 
@@ -1517,9 +1517,13 @@
       if (e.code === "Space") {
         e.preventDefault();
         flipCard();
-      } else if (e.code === "ArrowRight" || e.key === "1") {
+      } else if (e.code === "ArrowRight") {
+        nextCard();
+      } else if (e.code === "ArrowLeft") {
+        prevCard();
+      } else if (e.key === "1") {
         markCard(true);
-      } else if (e.code === "ArrowLeft" || e.key === "2") {
+      } else if (e.key === "2") {
         markCard(false);
       }
     });
